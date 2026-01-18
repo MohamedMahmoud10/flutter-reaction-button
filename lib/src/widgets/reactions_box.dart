@@ -123,9 +123,12 @@ class _ReactionsBoxState<T> extends State<ReactionsBox<T>>
           widthOverflow = 0;
         }
 
-        final double start = widget.direction == ReactionsBoxAlignment.ltr
-            ? widget.offset.dx - widthOverflow
-            : widget.offset.dx - _boxWidth + widthOverflow;
+        // final double start = widget.direction == ReactionsBoxAlignment.ltr
+        //     ? widget.offset.dx - widthOverflow
+        //     : widget.offset.dx - _boxWidth + widthOverflow;
+        
+        final double start = widget.offset.dx - widthOverflow;
+           
 
         final double top = widget.offset.dy -
             widget.boxPadding.vertical +
@@ -219,8 +222,11 @@ class _ReactionsBoxState<T> extends State<ReactionsBox<T>>
                     space: widget.itemSpace,
                     animationDuration: widget.itemScaleDuration,
                     onReactionSelected: (reaction) {
-                      widget.onReactionSelected(reaction);
-                    },
+                  widget.onReactionSelected(
+                    widget.direction == ReactionsBoxAlignment.ltr
+                    ? widget.reactions[index]!
+                    : widget.reactions.reversed.toList()[index]!);
+                },
                   ),
                 ),
               ],
